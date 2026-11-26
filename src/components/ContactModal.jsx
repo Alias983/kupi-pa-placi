@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Copy, Check, ExternalLink, MapPin, MessageCircle, Phone, ShieldAlert, AtSign } from 'lucide-react';
+import { X, Copy, Check, ExternalLink, MapPin, MessageCircle, Phone, ShieldAlert, AtSign, MessageSquare } from 'lucide-react';
 
 export default function ContactModal({ isOpen, onClose, post }) {
   const [copied, setCopied] = useState(false);
@@ -12,29 +12,16 @@ export default function ContactModal({ isOpen, onClose, post }) {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const getDirectLink = () => {
-    if (post.contact_type === 'whatsapp') {
-      const cleanPhone = post.contact_value.replace(/[^0-9]/g, '');
-      return `https://wa.me/${cleanPhone}?text=Zdravo!%20Javljam%20se%20sa%20KupiPaPlaci%20za%20oglas:%20${encodeURIComponent(post.title)}`;
-    }
-    if (post.contact_type === 'viber') {
-      const cleanPhone = post.contact_value.replace(/[^0-9]/g, '');
-      return `viber://chat?number=${cleanPhone}`;
-    }
-    if (post.contact_type === 'instagram') {
-      const cleanHandle = post.contact_value.replace('@', '');
-      return `https://instagram.com/${cleanHandle}`;
-    }
-    return null;
-  };
+  const isPhone = !post.contact_value.startsWith('@') && post.contact_type !== 'instagram';
+  const cleanPhone = post.contact_value.replace(/[^0-9]/g, '');
+  const cleanHandle = post.contact_value.replace('@', '');
 
-  const directLink = getDirectLink();
-
-  const getContactIcon = () => {
-    if (post.contact_type === 'instagram') return <AtSign className="w-5 h-5 text-pink-400" />;
-    if (post.contact_type === 'whatsapp') return <MessageCircle className="w-5 h-5 text-emerald-400" />;
-    return <Phone className="w-5 h-5 text-purple-400" />;
-  };
+  // Direktni linkovi
+  const whatsappLink = `https://wa.me/${cleanPhone.startsWith('0') ? '381' + cleanPhone.substring(1) : cleanPhone}?text=Zdravo!%20Javljam%20se%20sa%20KupiPaPlaci%20za%20oglas:%20${encodeURIComponent(post.title)}`;
+  const viberLink = `viber://chat?number=%2B${cleanPhone.startsWith('0') ? '381' + cleanPhone.substring(1) : cleanPhone}`;
+  const callLink = `tel:${post.contact_value}`;
+  const smsLink = `sms:${post.contact_value}?body=Zdravo,%20javljam%20se%20za%20oglas%20sa%20KupiPaPlaci`;
+  const instagramLink = `https://instagram.com/${cleanHandle}`;
 
   const getDealBadge = () => {
     switch (post.deal_type) {
@@ -68,7 +55,7 @@ export default function ContactModal({ isOpen, onClose, post }) {
           </div>
           <div>
             <h3 className="text-base font-bold text-white">Preuzimanje predmeta</h3>
-            <p className="text-xs text-slate-400">Kontaktirajte oglašivača za dogovor</p>
+            <p className="text-xs text-slate-400">Izaberite kako želite da kontaktirate oglašivača</p>
           </div>
         </div>
 
@@ -84,17 +71,12 @@ export default function ContactModal({ isOpen, onClose, post }) {
           <h4 className="text-sm font-bold text-white leading-snug">{post.title}</h4>
         </div>
 
-        {/* Glavna kontakt sekcija */}
-        <div className="mb-5 space-y-3">
-          <div className="text-xs font-semibold text-slate-300">
-            Direktan kontakt ({post.contact_type.toUpperCase()}):
-          </div>
-
-          {/* Polje sa vrednošću i opcijom za kopiranje */}
+        {/* Polje sa brojem telefona / instagram nalogom i kopiranjem */}
+        <div className="mb-4">
           <div className="flex items-center justify-between p-3 bg-slate-900 border border-slate-700/80 rounded-2xl">
             <div className="flex items-center gap-2.5 overflow-hidden">
-              {getContactIcon()}
-              <span className="text-sm font-bold text-white tracking-wide truncate">
+              {isPhone ? <Phone className="w-4 h-4 text-amber-400" /> : <AtSign className="w-4 h-4 text-pink-400" />}
+              <span className="text-sm font-black text-white tracking-wide truncate">
                 {post.contact_value}
               </span>
             </div>
@@ -116,17 +98,67 @@ export default function ContactModal({ isOpen, onClose, post }) {
               )}
             </button>
           </div>
+        </div>
 
-          {/* Dugme za direktan skok u aplikaciju ako je instalirana */}
-          {directLink && (
+        {/* DUGMIĆI ZA SVE OPCIJE KONTAKTA */}
+        <div className="mb-4 space-y-2">
+          <div className="text-xs font-semibold text-slate-300 mb-1.5">
+            Brzi kontakt (kliknite za direktnu poruku ili poziv):
+          </div>
+
+          {isPhone ? (
+            <div className="grid grid-cols-2 gap-2">
+              {/* WhatsApp */}
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 p-3 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 rounded-2xl text-xs font-bold transition active:scale-95 shadow-sm"
+              >
+                <MessageCircle className="w-4 h-4 text-emerald-400" />
+                <span>WhatsApp</span>
+              </a>
+
+              {/* Viber */}
+              <a
+                href={viberLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 p-3 bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 border border-purple-500/30 rounded-2xl text-xs font-bold transition active:scale-95 shadow-sm"
+              >
+                <Phone className="w-4 h-4 text-purple-400" />
+                <span>Viber</span>
+              </a>
+
+              {/* Direktni poziv */}
+              <a
+                href={callLink}
+                className="flex items-center justify-center gap-2 p-3 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 rounded-2xl text-xs font-bold transition active:scale-95 shadow-sm"
+              >
+                <Phone className="w-4 h-4 text-blue-400" />
+                <span>Pozovi</span>
+              </a>
+
+              {/* SMS Poruka */}
+              <a
+                href={smsLink}
+                className="flex items-center justify-center gap-2 p-3 bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/30 rounded-2xl text-xs font-bold transition active:scale-95 shadow-sm"
+              >
+                <MessageSquare className="w-4 h-4 text-amber-400" />
+                <span>SMS Poruka</span>
+              </a>
+            </div>
+          ) : (
+            /* Instagram profil */
             <a
-              href={directLink}
+              href={instagramLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold py-3 px-4 rounded-2xl text-xs shadow-xl shadow-red-900/40 active:scale-98 transition"
+              className="w-full flex items-center justify-center gap-2 p-3.5 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white rounded-2xl text-xs font-bold shadow-lg shadow-pink-900/30 transition active:scale-98"
             >
-              <span>Otvori u {post.contact_type === 'whatsapp' ? 'WhatsApp-u' : post.contact_type === 'instagram' ? 'Instagramu' : 'Viberu'}</span>
-              <ExternalLink className="w-4 h-4" />
+              <AtSign className="w-4 h-4" />
+              <span>Otvori Instagram DM profil</span>
+              <ExternalLink className="w-3.5 h-3.5 ml-1" />
             </a>
           )}
         </div>
