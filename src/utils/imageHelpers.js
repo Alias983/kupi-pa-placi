@@ -58,7 +58,7 @@ export async function generateViralMemeCard(expectedSrc, realitySrc, title) {
 
     ctx.fillStyle = '#94a3b8';
     ctx.font = '28px sans-serif';
-    ctx.fillText('kupipaplaci.rs | najveći online promašaji', 50, 120);
+    ctx.fillText('KupiPaPlači | najveći online promašaji', 50, 120);
 
     // Naslov predmeta
     ctx.fillStyle = '#ffffff';
@@ -116,7 +116,7 @@ export async function generateViralMemeCard(expectedSrc, realitySrc, title) {
       ctx.fillStyle = '#ffd026';
       ctx.font = 'bold 30px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Oslobodi se svojih gluposti na KupiPaPlaci.rs 🔄', 540, 1305);
+      ctx.fillText('Oslobodi se svojih gluposti na KupiPaPlaci 🔄', 540, 1305);
 
       resolve(canvas.toDataURL('image/png'));
     });

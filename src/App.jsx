@@ -232,7 +232,7 @@ export default function App() {
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-black text-xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
-                  KupiPaPlači<span className="text-red-500">.rs</span>
+                  KupiPaPlači
                 </span>
                 <span className="text-[10px] uppercase font-extrabold bg-red-500/20 text-red-400 px-1.5 py-0.5 rounded-full border border-red-500/30">
                   PRO
@@ -437,7 +437,7 @@ export default function App() {
       <footer className="mt-auto border-t border-[#1f293d] bg-[#0b0f19] py-8 px-4 text-center text-xs text-slate-500">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-center sm:text-left">
-            <p>© 2026 KupiPaPlači.rs — Za smeh, reciklažu i čiste fioke.</p>
+            <p>© 2026 KupiPaPlači — Za smeh, reciklažu i čiste fioke.</p>
             <p className="mt-1 text-slate-400">
               Dizajn i razvoj:{' '}
               <a 
