@@ -70,6 +70,27 @@ export default function App() {
     }
   }, []);
 
+  // Učitaj oglase iz Supabase baze (ako postoji tabela), uz fallback na seedovane
+  useEffect(() => {
+    async function fetchPosts() {
+      if (isSupabaseConfigured && supabase) {
+        try {
+          const { data, error } = await supabase
+            .from('posts')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+          if (!error && data && data.length > 0) {
+            setPosts(data);
+          }
+        } catch (err) {
+          console.warn('Supabase fallback na lokalne podatke:', err);
+        }
+      }
+    }
+    fetchPosts();
+  }, []);
+
   useEffect(() => {
     localStorage.setItem('kupipaplaci_posts_v2', JSON.stringify(posts));
   }, [posts]);
@@ -116,12 +137,22 @@ export default function App() {
     });
   };
 
-  const handleAddPost = (newPost) => {
+  const handleAddPost = async (newPost) => {
     const postWithUser = {
       ...newPost,
       user_id: currentUser ? currentUser.id : null,
       comments: []
     };
+    
+    // Upis u Supabase ako je aktivan
+    if (isSupabaseConfigured && supabase) {
+      try {
+        await supabase.from('posts').insert([postWithUser]);
+      } catch (err) {
+        console.warn('Greška pri upisu u Supabase:', err);
+      }
+    }
+
     setPosts([postWithUser, ...posts]);
   };
 
