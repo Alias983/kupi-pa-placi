@@ -1,19 +1,71 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
   <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ff3e3e" />
-      <stop offset="100%" stop-color="#ff8e3e" />
+    <!-- Pozadinski gradijent -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#151d30" />
     </linearGradient>
+
+    <!-- Gradijent za vrećicu / paket -->
+    <linearGradient id="bagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff3e3e" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+
+    <!-- Zlatni sjaj -->
+    <linearGradient id="sparkleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#eab308" />
+    </linearGradient>
+
+    <!-- Suza gradijent -->
+    <linearGradient id="tearGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+
+    <!-- Efekat senke -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#ff3e3e" flood-opacity="0.35" />
+    </filter>
   </defs>
-  <rect width="512" height="512" rx="128" fill="url(#grad)" />
-  <!-- Shopping bag with a crying tear / laughing face -->
-  <path d="M160 180 V140 A96 96 0 0 1 352 140 V180" fill="none" stroke="#ffffff" stroke-width="36" stroke-linecap="round" />
-  <rect x="110" y="180" width="292" height="240" rx="40" fill="#ffffff" />
-  <!-- Eyes -->
-  <circle cx="210" cy="270" r="18" fill="#0b0f19" />
-  <circle cx="302" cy="270" r="18" fill="#0b0f19" />
-  <!-- Laughing/Crying big smile -->
-  <path d="M190 320 Q256 380 322 320" fill="none" stroke="#0b0f19" stroke-width="16" stroke-linecap="round" />
-  <!-- Blue tear drop -->
-  <path d="M335 270 C335 250 355 230 355 230 C355 230 375 250 375 270 A20 20 0 0 1 335 270 Z" fill="#38bdf8" />
+
+  <!-- Glavna zaobljena pozadina ikonice (Squircle za telefone) -->
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" />
+  <rect x="12" y="12" width="488" height="488" rx="116" fill="none" stroke="#232f48" stroke-width="6" />
+
+  <!-- Sjajne zvezdice gore levo (očekivanje sa sajta ✨) -->
+  <path d="M100 90 L108 112 L130 120 L108 128 L100 150 L92 128 L70 120 L92 112 Z" fill="url(#sparkleGrad)" opacity="0.9" />
+  <path d="M145 75 L149 87 L161 91 L149 95 L145 107 L141 95 L129 91 L141 87 Z" fill="url(#sparkleGrad)" opacity="0.7" />
+
+  <!-- Ručka torbe za kupovinu -->
+  <path d="M176 190 V135 C176 90 336 90 336 135 V190" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" />
+
+  <!-- Glavno telo torbe / paketa sa senkom -->
+  <rect x="96" y="175" width="320" height="260" rx="48" fill="url(#bagGrad)" filter="url(#shadow)" />
+
+  <!-- OČI: Jedno se smeje, drugo plače (ROFL + Cry) -->
+  <!-- Levo oko: plače zatvoreno u smehu ^ -->
+  <path d="M180 270 Q210 240 240 270" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" />
+  <!-- Desno oko: široko otvoreno u šoku O_O -->
+  <circle cx="310" cy="265" r="24" fill="#ffffff" />
+  <circle cx="310" cy="265" r="13" fill="#0b0f19" />
+  <circle cx="316" cy="260" r="5" fill="#ffffff" />
+
+  <!-- Velika humoristična suza koja leti iz levog oka -->
+  <path d="M165 295 C145 320 135 345 135 365 C135 395 160 415 185 415 C210 415 230 395 230 365 C230 345 185 305 165 295 Z" fill="url(#tearGrad)" opacity="0.95" />
+  <!-- Odsjaj na suzi -->
+  <ellipse cx="165" cy="380" rx="8" ry="18" fill="#ffffff" opacity="0.6" transform="rotate(-30 165 380)" />
+
+  <!-- USTA: Veliki iskrivljeni smeh kroz suze -->
+  <path d="M220 350 Q280 405 340 345" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" />
+  <!-- Jezik / rumenilo -->
+  <path d="M265 372 Q285 395 305 372 Z" fill="#ffd026" />
+
+  <!-- Oznaka promašaja dole desno (SALE / FAIL bedž) -->
+  <g transform="translate(330, 360)">
+    <circle cx="45" cy="45" r="45" fill="#0b0f19" stroke="#ffd026" stroke-width="6" />
+    <text x="45" y="42" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#ffffff" text-anchor="middle">FAIL</text>
+    <text x="45" y="65" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#ffd026" text-anchor="middle">-99%</text>
+  </g>
 </svg>
