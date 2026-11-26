@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#ff3e3e" />
+    <meta name="description" content="KupiPaPlači - Razmeni, pokloni ili se nasmej najvećim online kupovnim promašajima!" />
+    
+    <!-- PWA meta tags -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KupiPaPlači" />
+
+    <!-- Google Fonts: Plus Jakarta Sans for ultra modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN for guaranteed responsive design and speed -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                red: '#ff3e3e',
+                dark: '#0b0f19',
+                card: '#151d30',
+                border: '#232f48',
+                yellow: '#ffd026',
+                purple: '#8b5cf6'
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <title>KupiPaPlači.rs | Berza Online Promašaja i Razmena</title>
+  </head>
+  <body class="bg-[#0b0f19] text-slate-100 font-sans antialiased selection:bg-[#ff3e3e] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

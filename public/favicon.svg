@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff3e3e" />
+      <stop offset="100%" stop-color="#ff8e3e" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#grad)" />
+  <!-- Shopping bag with a crying tear / laughing face -->
+  <path d="M160 180 V140 A96 96 0 0 1 352 140 V180" fill="none" stroke="#ffffff" stroke-width="36" stroke-linecap="round" />
+  <rect x="110" y="180" width="292" height="240" rx="40" fill="#ffffff" />
+  <!-- Eyes -->
+  <circle cx="210" cy="270" r="18" fill="#0b0f19" />
+  <circle cx="302" cy="270" r="18" fill="#0b0f19" />
+  <!-- Laughing/Crying big smile -->
+  <path d="M190 320 Q256 380 322 320" fill="none" stroke="#0b0f19" stroke-width="16" stroke-linecap="round" />
+  <!-- Blue tear drop -->
+  <path d="M335 270 C335 250 355 230 355 230 C355 230 375 250 375 270 A20 20 0 0 1 335 270 Z" fill="#38bdf8" />
+</svg>
