@@ -454,8 +454,6 @@ export default function App() {
             <button onClick={() => setIsLeaderboardOpen(true)} className="hover:text-yellow-400 transition">🏆 Kuća slavnih</button>
             <span>•</span>
             <button onClick={() => setIsShippingModalOpen(true)} className="hover:text-amber-400 transition">📦 Paketomati</button>
-            <span>•</span>
-            <span>PWA Spreman</span>
           </div>
         </div>
       </footer>
