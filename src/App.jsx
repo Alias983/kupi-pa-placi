@@ -436,11 +436,24 @@ export default function App() {
       {/* FOOTER */}
       <footer className="mt-auto border-t border-[#1f293d] bg-[#0b0f19] py-8 px-4 text-center text-xs text-slate-500">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© 2026 KupiPaPlači.rs — Za smeh, reciklažu i čiste fioke.</p>
+          <div className="text-center sm:text-left">
+            <p>© 2026 KupiPaPlači.rs — Za smeh, reciklažu i čiste fioke.</p>
+            <p className="mt-1 text-slate-400">
+              Dizajn i razvoj:{' '}
+              <a 
+                href="https://studio036.rs" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="font-bold text-amber-400 hover:text-amber-300 transition underline underline-offset-2"
+              >
+                Studio 036
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-4 text-slate-400">
-            <button onClick={() => setIsLeaderboardOpen(true)} className="hover:text-yellow-400">🏆 Kuća slavnih</button>
+            <button onClick={() => setIsLeaderboardOpen(true)} className="hover:text-yellow-400 transition">🏆 Kuća slavnih</button>
             <span>•</span>
-            <button onClick={() => setIsShippingModalOpen(true)} className="hover:text-amber-400">📦 Paketomati</button>
+            <button onClick={() => setIsShippingModalOpen(true)} className="hover:text-amber-400 transition">📦 Paketomati</button>
             <span>•</span>
             <span>PWA Spreman</span>
           </div>
